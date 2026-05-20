@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAVE COFFEE | Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <div class="logo">SAVE <span>COFFEE</span></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a class="active" href="menu.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <h1>Coffee shop menu</h1>
+          <p class="lead">
+            Manage menu items: add, edit, delete, search, and sort the price list.
+          </p>
+        </div>
+      </section>
+
+      <section class="section surface">
+        <div class="container">
+          <h2>Price list</h2>
+          <div class="crud-toolbar">
+            <label class="search-field">
+              <span>Search</span>
+              <input
+                type="search"
+                id="menuSearch"
+                placeholder="Category, item, or size..."
+                autocomplete="off"
+              />
+            </label>
+            <label class="sort-field">
+              <span>Sort by</span>
+              <select id="menuSort">
+                <option value="name-asc">Name (A-Z)</option>
+                <option value="name-desc">Name (Z-A)</option>
+                <option value="category-asc">Category (A-Z)</option>
+                <option value="category-desc">Category (Z-A)</option>
+                <option value="price-asc">Price (low to high)</option>
+                <option value="price-desc">Price (high to low)</option>
+              </select>
+            </label>
+            <button class="button" type="button" id="addMenuItem">Add item</button>
+          </div>
+          <div class="table-wrap">
+            <table class="price-table crud-table" id="menuCrudTable">
+              <thead>
+                <tr>
+                  <th data-sort="category">Category</th>
+                  <th data-sort="name">Item</th>
+                  <th data-sort="size">Size/Weight</th>
+                  <th data-sort="price">Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="menuTableBody"></tbody>
+            </table>
+          </div>
+          <p class="muted table-empty" id="menuEmptyState" hidden>
+            No items match your search. Try another keyword or add a new item.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container cards">
+          <article class="card">
+            <h3>Season of the week</h3>
+            <p>Salted caramel latte with cinnamon at a special price.</p>
+            <button
+              class="text-button menu-detail"
+              type="button"
+              data-title="Salted caramel latte"
+              data-description="A smooth latte with double espresso, caramel syrup, and a pinch of cinnamon. Served hot or iced."
+            >
+              Details
+            </button>
+          </article>
+          <article class="card">
+            <h3>Coffee set</h3>
+            <p>Cappuccino + almond croissant = 2500 KZT.</p>
+            <button
+              class="text-button menu-detail"
+              type="button"
+              data-title="Cappuccino and almond croissant"
+              data-description="A balanced breakfast set: classic 250 ml cappuccino and a fresh croissant with almond filling."
+            >
+              Details
+            </button>
+          </article>
+          <article class="card">
+            <h3>Alternative milk</h3>
+            <p>Oat, coconut, and almond milk are free in the morning.</p>
+            <button
+              class="text-button menu-detail"
+              type="button"
+              data-title="Alternative milk"
+              data-description="Choose oat, coconut, or almond milk for latte, cappuccino, and raf coffee before 12:00 with no extra charge."
+            >
+              Details
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <div
+        class="popup-overlay"
+        id="menuItemModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="menuItemModalTitle"
+      >
+        <div class="popup popup-wide">
+          <button class="popup-close" type="button" aria-label="Close window">&times;</button>
+          <h2 id="menuItemModalTitle">Add menu item</h2>
+          <form id="menuItemForm" class="contact-form modal-form" novalidate>
+            <input type="hidden" id="menuItemId" value="" />
+            <label class="form-field">
+              <span>Category</span>
+              <select id="menuItemCategory" required>
+                <option value="">Select category</option>
+                <option value="Coffee">Coffee</option>
+                <option value="Tea">Tea</option>
+                <option value="Desserts">Desserts</option>
+                <option value="Sandwiches">Sandwiches</option>
+              </select>
+              <small class="field-message" id="menuCategoryMessage"></small>
+            </label>
+            <label class="form-field">
+              <span>Item name</span>
+              <input type="text" id="menuItemName" placeholder="Cappuccino" required />
+              <small class="field-message" id="menuNameMessage"></small>
+            </label>
+            <label class="form-field">
+              <span>Size or weight</span>
+              <input type="text" id="menuItemSize" placeholder="250 ml" required />
+              <small class="field-message" id="menuSizeMessage"></small>
+            </label>
+            <label class="form-field">
+              <span>Price (KZT)</span>
+              <input type="number" id="menuItemPrice" min="1" step="1" placeholder="1000" required />
+              <small class="field-message" id="menuPriceMessage"></small>
+            </label>
+            <div class="modal-actions">
+              <button class="button" type="submit" id="menuItemSave">Save</button>
+              <button class="button button-outline" type="button" id="menuItemCancel">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div
+        class="popup-overlay"
+        id="deleteConfirmModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="deleteConfirmTitle"
+      >
+        <div class="popup">
+          <button class="popup-close" type="button" aria-label="Close window">&times;</button>
+          <h2 id="deleteConfirmTitle">Delete item</h2>
+          <p id="deleteConfirmText"></p>
+          <div class="modal-actions">
+            <button class="button button-danger" type="button" id="confirmDeleteBtn">Delete</button>
+            <button class="button button-outline" type="button" id="cancelDeleteBtn">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup-overlay" id="menuPopup" role="dialog" aria-modal="true" aria-labelledby="menuPopupTitle">
+        <div class="popup">
+          <button class="popup-close" type="button" aria-label="Close window">&times;</button>
+          <h2 id="menuPopupTitle">Item details</h2>
+          <p id="menuPopupText"></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <div>
+          <strong>SAVE COFFEE</strong>
+          <div>Turan Street, 39A | +7 701 111 06 56</div>
+          <div>&copy; 2026 All rights reserved</div>
+        </div>
+        <div class="socials">
+          <a href="#">Instagram</a>
+          <a href="#">Telegram</a>
+          <a href="#">VK</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

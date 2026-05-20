@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAVE COFFEE | Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <div class="logo">SAVE <span>COFFEE</span></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a class="active" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <h1>Contact and feedback</h1>
+          <p class="lead">Leave a message or request a table reservation.</p>
+        </div>
+      </section>
+
+      <section class="section surface">
+        <div class="container contact-layout">
+          <div>
+            <h2>How to find us</h2>
+            <p><strong>Address:</strong> Turan Street, 39A</p>
+            <p>
+              <strong>Phone:</strong>
+              <a href="tel:+77011110656">+7 701 111 06 56</a>
+            </p>
+            <p>
+              <strong>Email:</strong>
+              <a href="mailto:hello@SAVECOFFEE.ru">hello@SAVECOFFEE.ru</a>
+            </p>
+            <h3>Social media</h3>
+            <ul>
+              <li><a href="#">Instagram</a></li>
+              <li><a href="#">Telegram</a></li>
+              <li><a href="#">VK</a></li>
+            </ul>
+          </div>
+          <form class="contact-form" id="feedbackForm" action="#" method="post" novalidate>
+            <label class="form-field">
+              <span>Your name</span>
+              <input type="text" name="name" id="name" placeholder="John" required />
+              <small class="field-message" aria-live="polite"></small>
+            </label>
+            <label class="form-field">
+              <span>Phone</span>
+              <input
+                type="tel"
+                name="phone"
+                placeholder="+7 (___) ___-__-__"
+              />
+            </label>
+            <label class="form-field">
+              <span>Email</span>
+              <input type="email" name="email" id="email" placeholder="you@example.com" required />
+              <small class="field-message" aria-live="polite"></small>
+            </label>
+            <label class="form-field">
+              <span>Topic</span>
+              <select name="topic">
+                <option value="booking">Table reservation</option>
+                <option value="event">Event</option>
+                <option value="feedback">Feedback</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Message</span>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Your message"
+                required
+              ></textarea>
+              <small class="field-message" aria-live="polite"></small>
+            </label>
+            <label class="form-field">
+              <span>Request password</span>
+              <input type="password" name="password" id="password" placeholder="At least 6 characters" required />
+              <small class="field-message" aria-live="polite"></small>
+            </label>
+            <label class="form-field">
+              <span>Confirm password</span>
+              <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Repeat password" required />
+              <small class="field-message" aria-live="polite"></small>
+            </label>
+            <button class="button" type="submit">Submit</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="popup-overlay" id="successPopup" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+        <div class="popup">
+          <button class="popup-close" type="button" aria-label="Close window">&times;</button>
+          <h2 id="successTitle">Request sent</h2>
+          <p>
+            Thank you! We received your message and will contact you soon.
+          </p>
+          <button class="button popup-ok" type="button">Got it</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <div>
+          <strong>SAVE COFFEE</strong>
+          <div>Turan Street, 39A | +7 701 111 06 56</div>
+          <div>&copy; 2026 All rights reserved</div>
+        </div>
+        <div class="socials">
+          <a href="#">Instagram</a>
+          <a href="#">Telegram</a>
+          <a href="#">VK</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
